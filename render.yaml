@@ -1,0 +1,48 @@
+# SEMANA15 - Blueprint de Render: los 3 servicios en plan gratuito (Docker)
+# Los secretos (clave JWT y cadena de conexión) NO están aquí: Render los pide al crear el Blueprint (sync: false).
+services:
+  - type: web
+    name: gimnasio-api-s15
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Gimnasio.Api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: BaseDatos__Proveedor
+        value: PostgreSQL
+      - key: ConnectionStrings__GimnasioDB
+        sync: false
+      - key: Jwt__Clave
+        sync: false
+
+  - type: web
+    name: gimnasio-entrenadores-s15
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Gimnasio.Entrenadores/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: Jwt__Clave
+        sync: false
+
+  - type: web
+    name: gimnasio-gateway-s15
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./GatewayApi/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: Jwt__Clave
+        sync: false

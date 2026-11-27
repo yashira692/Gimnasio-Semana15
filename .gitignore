@@ -3,3 +3,6 @@ obj/
 .vs/
 *.user
 appsettings.Development.json
+
+# Script local con secretos (no se sube)
+iniciar-local-nube.bat

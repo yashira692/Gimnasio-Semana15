@@ -1,0 +1,70 @@
+### SEMANA15 - Pruebas por el GATEWAY (el cliente solo conoce este puerto)
+@gw = http://localhost:5000
+# En la nube:
+# @gw = https://gimnasio-gateway-s15.onrender.com
+
+### 1) Login Gerente (público) -> 200 con token
+# @name loginGerente
+POST {{gw}}/gateway/auth/login
+Content-Type: application/json
+
+{ "correo": "gerente@gimnasio.pe", "clave": "Gerente2026*" }
+
+### 2) Login Recepcionista (público) -> 200 con token
+# @name loginRecep
+POST {{gw}}/gateway/auth/login
+Content-Type: application/json
+
+{ "correo": "recepcion@gimnasio.pe", "clave": "Recepcion2026*" }
+
+@tokenGerente = {{loginGerente.response.body.token}}
+@tokenRecep = {{loginRecep.response.body.token}}
+
+### 3) GET planes (público) -> 200
+GET {{gw}}/gateway/planes
+
+### 4) GET plan que no existe -> 404
+GET {{gw}}/gateway/planes/999
+
+### 5) POST plan sin token -> 401 (lo corta el gateway)
+POST {{gw}}/gateway/planes
+Content-Type: application/json
+
+{ "nombre": "Plan Gateway", "descripcion": "Creado por el gateway", "precioMensual": 99.90, "duracionMeses": 2, "activo": true }
+
+### 6) POST plan como Recepcionista -> 403 (el rol lo exige la API)
+POST {{gw}}/gateway/planes
+Authorization: Bearer {{tokenRecep}}
+Content-Type: application/json
+
+{ "nombre": "Plan Gateway", "descripcion": "Creado por el gateway", "precioMensual": 99.90, "duracionMeses": 2, "activo": true }
+
+### 7) POST plan como Gerente -> 201
+# @name nuevoPlan
+POST {{gw}}/gateway/planes
+Authorization: Bearer {{tokenGerente}}
+Content-Type: application/json
+
+{ "nombre": "Plan Gateway", "descripcion": "Creado por el gateway", "precioMensual": 99.90, "duracionMeses": 2, "activo": true }
+
+### 8) DELETE plan como Gerente -> 204
+DELETE {{gw}}/gateway/planes/{{nuevoPlan.response.body.planId}}
+Authorization: Bearer {{tokenGerente}}
+
+### 9) GET entrenadores sin token -> 401
+GET {{gw}}/gateway/entrenadores
+
+### 10) GET entrenadores con token -> 200
+GET {{gw}}/gateway/entrenadores
+Authorization: Bearer {{tokenRecep}}
+
+### 11) GET entrenador por id -> 200 / 404
+GET {{gw}}/gateway/entrenadores/2
+Authorization: Bearer {{tokenRecep}}
+
+### 12) 502: detener Gimnasio.Entrenadores y repetir -> 502 Bad Gateway
+GET {{gw}}/gateway/entrenadores
+Authorization: Bearer {{tokenRecep}}
+
+### 13) Directo al microservicio 2 SIN token -> 401
+GET http://localhost:5081/api/entrenadores

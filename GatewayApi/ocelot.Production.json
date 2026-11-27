@@ -9,7 +9,7 @@
       "DownstreamScheme": "https",
       "DownstreamHostAndPorts": [
         {
-          "Host": "gimnasio-api-s15.onrender.com",
+          "Host": "gimnasio-api-s15-2tuy.onrender.com",
           "Port": 443
         }
       ]
@@ -23,7 +23,7 @@
       "DownstreamScheme": "https",
       "DownstreamHostAndPorts": [
         {
-          "Host": "gimnasio-api-s15.onrender.com",
+          "Host": "gimnasio-api-s15-2tuy.onrender.com",
           "Port": 443
         }
       ],
@@ -43,7 +43,7 @@
       "DownstreamScheme": "https",
       "DownstreamHostAndPorts": [
         {
-          "Host": "gimnasio-api-s15.onrender.com",
+          "Host": "gimnasio-api-s15-2tuy.onrender.com",
           "Port": 443
         }
       ]
@@ -59,7 +59,7 @@
       "DownstreamScheme": "https",
       "DownstreamHostAndPorts": [
         {
-          "Host": "gimnasio-api-s15.onrender.com",
+          "Host": "gimnasio-api-s15-2tuy.onrender.com",
           "Port": 443
         }
       ],
@@ -79,7 +79,7 @@
       "DownstreamScheme": "https",
       "DownstreamHostAndPorts": [
         {
-          "Host": "gimnasio-api-s15.onrender.com",
+          "Host": "gimnasio-api-s15-2tuy.onrender.com",
           "Port": 443
         }
       ]
@@ -95,7 +95,7 @@
       "DownstreamScheme": "https",
       "DownstreamHostAndPorts": [
         {
-          "Host": "gimnasio-api-s15.onrender.com",
+          "Host": "gimnasio-api-s15-2tuy.onrender.com",
           "Port": 443
         }
       ],

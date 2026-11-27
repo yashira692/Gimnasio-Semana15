@@ -16,7 +16,7 @@
   button { font: 600 14px "Segoe UI", sans-serif; padding:9px 16px; border:0; border-radius:8px; background:var(--acc); color:#fff; cursor:pointer; }
   button.sec { background:#fff; color:var(--ink); border:1px solid var(--line); }
   table { width: calc(100% - 56px); margin: 0 28px 28px; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; font-size:13px; }
-  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th, td { text-align:left; padding:5px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
   th { background:#f2f4f7; font-weight:600; color:#344054; }
   td.m { font: 600 12px Consolas, monospace; }
   td.u { font: 12px Consolas, monospace; word-break: break-all; }
@@ -24,7 +24,7 @@
   .pass { background:var(--okbg); color:var(--ok); }
   .fail { background:var(--badbg); color:var(--bad); }
   .pend { background:#f2f4f7; color:var(--mute); }
-  pre { margin:0; max-height:70px; overflow:hidden; white-space:pre-wrap; font: 11px Consolas, monospace; color:#475467; }
+  pre { margin:0; max-height:34px; overflow:hidden; white-space:pre-wrap; font: 11px Consolas, monospace; color:#475467; }
   .sum { font-weight:600; }
 </style>
 </head>
@@ -37,8 +37,10 @@
   <label>Gateway: <input id="gw" value=""></label>
   <label>Microservicio 2 (directo): <input id="ms2" value="https://gimnasio-entrenadores-s15.onrender.com"></label>
   <button id="run">Ejecutar pruebas</button>
+  <button id="run502" class="sec">Probar 502 (microservicio 2 detenido)</button>
   <span id="sum" class="sum"></span>
 </div>
+<div id="res502" style="margin:0 28px 12px;font-size:14px"></div>
 <table>
   <thead><tr><th>#</th><th>Prueba</th><th>Método</th><th>URL</th><th>Token</th><th>Esperado</th><th>Obtenido</th><th>Respuesta</th></tr></thead>
   <tbody id="rows"></tbody>
@@ -85,7 +87,7 @@ document.getElementById('run').onclick = async () => {
     if (t.body) h['Content-Type']='application/json';
     if (t.tok && ctx[t.tok]) h['Authorization']='Bearer '+ctx[t.tok];
     const tr = document.getElementById('r'+i);
-    tr.querySelector('.u').textContent = (t.direct?'(directo) ':'') + url;
+    tr.querySelector('.u').textContent = (t.direct?'(directo MS2) ':'') + path;
     let status='ERR', txt='';
     try {
       const r = await fetch(url, { method:t.m, headers:h, body: t.body ? JSON.stringify(typeof t.body==='function'?t.body():t.body) : undefined });
@@ -98,6 +100,19 @@ document.getElementById('run').onclick = async () => {
     tr.querySelector('.re').innerHTML = `<pre></pre>`; tr.querySelector('pre').textContent = shown.slice(0,220) || '(sin cuerpo)';
   }
   document.getElementById('sum').textContent = `${ok}/${tests.length} pruebas con el código esperado — ${new Date().toLocaleString('es-PE')}`;
+};
+document.getElementById('run502').onclick = async () => {
+  const gw = document.getElementById('gw').value.replace(/\/$/,'');
+  const out = document.getElementById('res502');
+  out.textContent = 'Ejecutando...';
+  try {
+    const l = await fetch(gw + '/gateway/auth/login', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({correo:'recepcion@gimnasio.pe', clave:'Recepcion2026*'}) });
+    const tk = (await l.json()).token;
+    const r = await fetch(gw + '/gateway/entrenadores', { headers:{ Authorization:'Bearer ' + tk } });
+    const body = await r.text();
+    const plan = await fetch(gw + '/gateway/planes');
+    out.innerHTML = `GET /gateway/entrenadores (con token) → <span class="st ${r.status===502?'pass':'fail'}">${r.status}</span> ${r.status===502?'Bad Gateway: el gateway no pudo conectarse al microservicio 2':''} &nbsp;|&nbsp; GET /gateway/planes (microservicio 1) → <span class="st ${plan.ok?'pass':'fail'}">${plan.status}</span> sigue funcionando — ${new Date().toLocaleString('es-PE')}`;
+  } catch(e) { out.textContent = String(e); }
 };
 </script>
 </body>

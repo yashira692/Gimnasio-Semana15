@@ -47,6 +47,9 @@ var app = builder.Build();
 
 app.UseCors();
 
+// Cliente web de pruebas (wwwroot/pruebas.html): llama solo al gateway
+app.UseStaticFiles();
+
 // Página simple en la raíz para comprobar que el gateway está publicado (Ocelot solo atiende /gateway/...)
 app.MapWhen(ctx => ctx.Request.Path == "/" || ctx.Request.Path == "/health", raiz =>
     raiz.Run(async ctx =>

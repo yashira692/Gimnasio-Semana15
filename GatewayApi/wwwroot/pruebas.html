@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pruebas por el Gateway - Gimnasio S15</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1d2433; --mute:#667085; --line:#e4e7ec; --ok:#067647; --okbg:#ecfdf3; --bad:#b42318; --badbg:#fef3f2; --acc:#3538cd; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Segoe UI", system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:20px 28px 8px; }
+  h1 { margin:0 0 4px; font-size:22px; }
+  .sub { color:var(--mute); font-size:14px; }
+  .bar { display:flex; gap:10px; align-items:center; padding:8px 28px 14px; flex-wrap:wrap; }
+  input { font: 14px Consolas, monospace; padding:8px 10px; border:1px solid var(--line); border-radius:8px; width:420px; max-width:100%; }
+  button { font: 600 14px "Segoe UI", sans-serif; padding:9px 16px; border:0; border-radius:8px; background:var(--acc); color:#fff; cursor:pointer; }
+  button.sec { background:#fff; color:var(--ink); border:1px solid var(--line); }
+  table { width: calc(100% - 56px); margin: 0 28px 28px; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; font-size:13px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:#f2f4f7; font-weight:600; color:#344054; }
+  td.m { font: 600 12px Consolas, monospace; }
+  td.u { font: 12px Consolas, monospace; word-break: break-all; }
+  .st { display:inline-block; min-width:44px; text-align:center; font:700 13px Consolas, monospace; padding:3px 6px; border-radius:6px; }
+  .pass { background:var(--okbg); color:var(--ok); }
+  .fail { background:var(--badbg); color:var(--bad); }
+  .pend { background:#f2f4f7; color:var(--mute); }
+  pre { margin:0; max-height:70px; overflow:hidden; white-space:pre-wrap; font: 11px Consolas, monospace; color:#475467; }
+  .sum { font-weight:600; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Pruebas por el API Gateway (Ocelot) — Gimnasio SEMANA15</h1>
+  <div class="sub">El cliente solo conoce la dirección del gateway. Cada fila es una petición real; la columna “Esperado” es el código que pide la guía.</div>
+</header>
+<div class="bar">
+  <label>Gateway: <input id="gw" value=""></label>
+  <label>Microservicio 2 (directo): <input id="ms2" value="https://gimnasio-entrenadores-s15.onrender.com"></label>
+  <button id="run">Ejecutar pruebas</button>
+  <span id="sum" class="sum"></span>
+</div>
+<table>
+  <thead><tr><th>#</th><th>Prueba</th><th>Método</th><th>URL</th><th>Token</th><th>Esperado</th><th>Obtenido</th><th>Respuesta</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<script>
+const ctx = {};
+const tests = [
+  { n:"Login Gerente (público)", m:"POST", p:"/gateway/auth/login", body:{correo:"gerente@gimnasio.pe", clave:"Gerente2026*"}, exp:200, after:j=>ctx.tg=j.token },
+  { n:"Login Recepcionista (público)", m:"POST", p:"/gateway/auth/login", body:{correo:"recepcion@gimnasio.pe", clave:"Recepcion2026*"}, exp:200, after:j=>ctx.tr=j.token },
+  { n:"Login con clave incorrecta", m:"POST", p:"/gateway/auth/login", body:{correo:"gerente@gimnasio.pe", clave:"malaClave"}, exp:401 },
+  { n:"Listar planes (GET público)", m:"GET", p:"/gateway/planes", exp:200 },
+  { n:"Plan por id", m:"GET", p:"/gateway/planes/2", exp:200 },
+  { n:"Plan que no existe", m:"GET", p:"/gateway/planes/999", exp:404 },
+  { n:"Crear plan SIN token (lo corta el gateway)", m:"POST", p:"/gateway/planes", body:()=>plan(), exp:401 },
+  { n:"Crear plan como Recepcionista (rol: lo exige la API)", m:"POST", p:"/gateway/planes", tok:"tr", body:()=>plan(), exp:403 },
+  { n:"Crear plan como Gerente", m:"POST", p:"/gateway/planes", tok:"tg", body:()=>plan(), exp:201, after:j=>ctx.pid=j.planId },
+  { n:"Actualizar plan como Gerente", m:"PUT", p:()=>"/gateway/planes/"+ctx.pid, tok:"tg", body:()=>({...plan(), nombre:ctx.pname+" (editado)", activo:true}), exp:204 },
+  { n:"Eliminar plan como Gerente", m:"DELETE", p:()=>"/gateway/planes/"+ctx.pid, tok:"tg", exp:204 },
+  { n:"Perfil con token", m:"GET", p:"/gateway/auth/perfil", tok:"tr", exp:200 },
+  { n:"Entrenadores SIN token", m:"GET", p:"/gateway/entrenadores", exp:401 },
+  { n:"Entrenadores con token (microservicio 2)", m:"GET", p:"/gateway/entrenadores", tok:"tr", exp:200 },
+  { n:"Entrenador por id", m:"GET", p:"/gateway/entrenadores/2", tok:"tr", exp:200 },
+  { n:"Entrenador que no existe", m:"GET", p:"/gateway/entrenadores/99", tok:"tr", exp:404 },
+  { n:"Directo al microservicio 2 SIN token", m:"GET", direct:true, p:"/api/entrenadores", exp:401 },
+];
+function plan(){ ctx.pname = ctx.pname || ("Plan Gateway " + Math.floor(Math.random()*10000)); return { nombre:ctx.pname, descripcion:"Creado desde el gateway", precioMensual:99.90, duracionMeses:2, activo:true }; }
+const rows = document.getElementById('rows');
+// Por defecto el gateway es el mismo sitio que sirve esta página
+if (!document.getElementById('gw').value) document.getElementById('gw').value = location.origin;
+if (location.hostname === 'localhost') document.getElementById('ms2').value = 'http://localhost:5081';
+function render(){
+  rows.innerHTML = tests.map((t,i)=>`<tr id="r${i}"><td>${i+1}</td><td>${t.n}</td><td class="m">${t.m}</td><td class="u">${t.direct?'(directo) ':''}${typeof t.p==='function'?'/gateway/planes/{id}':t.p}</td><td>${t.tok? (t.tok==='tg'?'Gerente':'Recepcionista') : 'No'}</td><td><span class="st pend">${t.exp}</span></td><td class="ob"><span class="st pend">—</span></td><td class="re"></td></tr>`).join('');
+}
+render();
+document.getElementById('run').onclick = async () => {
+  Object.keys(ctx).forEach(k=>delete ctx[k]); render();
+  const gw = document.getElementById('gw').value.replace(/\/$/,'');
+  const ms2 = document.getElementById('ms2').value.replace(/\/$/,'');
+  let ok=0;
+  for (const [i,t] of tests.entries()) {
+    const path = typeof t.p==='function' ? t.p() : t.p;
+    const url = (t.direct?ms2:gw) + path;
+    const h = {};
+    if (t.body) h['Content-Type']='application/json';
+    if (t.tok && ctx[t.tok]) h['Authorization']='Bearer '+ctx[t.tok];
+    const tr = document.getElementById('r'+i);
+    tr.querySelector('.u').textContent = (t.direct?'(directo) ':'') + url;
+    let status='ERR', txt='';
+    try {
+      const r = await fetch(url, { method:t.m, headers:h, body: t.body ? JSON.stringify(typeof t.body==='function'?t.body():t.body) : undefined });
+      status = r.status; txt = await r.text();
+      if (t.after && r.ok && txt) { try { t.after(JSON.parse(txt)); } catch(e){} }
+    } catch(e) { txt = String(e); }
+    const pass = status===t.exp; if (pass) ok++;
+    tr.querySelector('.ob').innerHTML = `<span class="st ${pass?'pass':'fail'}">${status}</span>`;
+    let shown = txt.replace(/"token":"[^"]{20}[^"]*"/,(m)=>m.slice(0,30)+'…"');
+    tr.querySelector('.re').innerHTML = `<pre></pre>`; tr.querySelector('pre').textContent = shown.slice(0,220) || '(sin cuerpo)';
+  }
+  document.getElementById('sum').textContent = `${ok}/${tests.length} pruebas con el código esperado — ${new Date().toLocaleString('es-PE')}`;
+};
+</script>
+</body>
+</html>

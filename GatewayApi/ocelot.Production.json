@@ -2,129 +2,56 @@
   "Routes": [
     {
       "UpstreamPathTemplate": "/gateway/auth/{everything}",
-      "UpstreamHttpMethod": [
-        "POST"
-      ],
+      "UpstreamHttpMethod": ["POST"],
       "DownstreamPathTemplate": "/api/auth/{everything}",
       "DownstreamScheme": "https",
-      "DownstreamHostAndPorts": [
-        {
-          "Host": "gimnasio-api-s15-2tuy.onrender.com",
-          "Port": 443
-        }
-      ]
+      "DownstreamHostAndPorts": [ { "Host": "gimnasio-api-s15-2tuy.onrender.com", "Port": 443 } ]
     },
     {
       "UpstreamPathTemplate": "/gateway/auth/perfil",
-      "UpstreamHttpMethod": [
-        "GET"
-      ],
+      "UpstreamHttpMethod": ["GET"],
       "DownstreamPathTemplate": "/api/auth/perfil",
       "DownstreamScheme": "https",
-      "DownstreamHostAndPorts": [
-        {
-          "Host": "gimnasio-api-s15-2tuy.onrender.com",
-          "Port": 443
-        }
-      ],
-      "AuthenticationOptions": {
-        "AuthenticationProviderKeys": [
-          "Bearer"
-        ],
-        "AllowedScopes": []
-      }
+      "DownstreamHostAndPorts": [ { "Host": "gimnasio-api-s15-2tuy.onrender.com", "Port": 443 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKeys": [ "Bearer" ], "AllowedScopes": [] }
     },
     {
       "UpstreamPathTemplate": "/gateway/planes{everything}",
-      "UpstreamHttpMethod": [
-        "GET"
-      ],
+      "UpstreamHttpMethod": ["GET"],
       "DownstreamPathTemplate": "/api/planes{everything}",
       "DownstreamScheme": "https",
-      "DownstreamHostAndPorts": [
-        {
-          "Host": "gimnasio-api-s15-2tuy.onrender.com",
-          "Port": 443
-        }
-      ]
+      "DownstreamHostAndPorts": [ { "Host": "gimnasio-api-s15-2tuy.onrender.com", "Port": 443 } ]
     },
     {
       "UpstreamPathTemplate": "/gateway/planes{everything}",
-      "UpstreamHttpMethod": [
-        "POST",
-        "PUT",
-        "DELETE"
-      ],
+      "UpstreamHttpMethod": ["POST", "PUT", "DELETE"],
       "DownstreamPathTemplate": "/api/planes{everything}",
       "DownstreamScheme": "https",
-      "DownstreamHostAndPorts": [
-        {
-          "Host": "gimnasio-api-s15-2tuy.onrender.com",
-          "Port": 443
-        }
-      ],
-      "AuthenticationOptions": {
-        "AuthenticationProviderKeys": [
-          "Bearer"
-        ],
-        "AllowedScopes": []
-      }
+      "DownstreamHostAndPorts": [ { "Host": "gimnasio-api-s15-2tuy.onrender.com", "Port": 443 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKeys": [ "Bearer" ], "AllowedScopes": [] }
     },
     {
       "UpstreamPathTemplate": "/gateway/socios{everything}",
-      "UpstreamHttpMethod": [
-        "GET"
-      ],
+      "UpstreamHttpMethod": ["GET"],
       "DownstreamPathTemplate": "/api/socios{everything}",
       "DownstreamScheme": "https",
-      "DownstreamHostAndPorts": [
-        {
-          "Host": "gimnasio-api-s15-2tuy.onrender.com",
-          "Port": 443
-        }
-      ]
+      "DownstreamHostAndPorts": [ { "Host": "gimnasio-api-s15-2tuy.onrender.com", "Port": 443 } ]
     },
     {
       "UpstreamPathTemplate": "/gateway/socios{everything}",
-      "UpstreamHttpMethod": [
-        "POST",
-        "PUT",
-        "DELETE"
-      ],
+      "UpstreamHttpMethod": ["POST", "PUT", "DELETE"],
       "DownstreamPathTemplate": "/api/socios{everything}",
       "DownstreamScheme": "https",
-      "DownstreamHostAndPorts": [
-        {
-          "Host": "gimnasio-api-s15-2tuy.onrender.com",
-          "Port": 443
-        }
-      ],
-      "AuthenticationOptions": {
-        "AuthenticationProviderKeys": [
-          "Bearer"
-        ],
-        "AllowedScopes": []
-      }
+      "DownstreamHostAndPorts": [ { "Host": "gimnasio-api-s15-2tuy.onrender.com", "Port": 443 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKeys": [ "Bearer" ], "AllowedScopes": [] }
     },
     {
       "UpstreamPathTemplate": "/gateway/entrenadores{everything}",
-      "UpstreamHttpMethod": [
-        "GET"
-      ],
+      "UpstreamHttpMethod": ["GET"],
       "DownstreamPathTemplate": "/api/entrenadores{everything}",
       "DownstreamScheme": "https",
-      "DownstreamHostAndPorts": [
-        {
-          "Host": "gimnasio-entrenadores-s15.onrender.com",
-          "Port": 443
-        }
-      ],
-      "AuthenticationOptions": {
-        "AuthenticationProviderKeys": [
-          "Bearer"
-        ],
-        "AllowedScopes": []
-      }
+      "DownstreamHostAndPorts": [ { "Host": "gimnasio-entrenadores-s15.onrender.com", "Port": 443 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKeys": [ "Bearer" ], "AllowedScopes": [] }
     }
   ],
   "GlobalConfiguration": {

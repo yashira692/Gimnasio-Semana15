@@ -2,129 +2,56 @@
   "Routes": [
     {
       "UpstreamPathTemplate": "/gateway/auth/{everything}",
-      "UpstreamHttpMethod": [
-        "POST"
-      ],
+      "UpstreamHttpMethod": ["POST"],
       "DownstreamPathTemplate": "/api/auth/{everything}",
       "DownstreamScheme": "http",
-      "DownstreamHostAndPorts": [
-        {
-          "Host": "localhost",
-          "Port": 5080
-        }
-      ]
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5080 } ]
     },
     {
       "UpstreamPathTemplate": "/gateway/auth/perfil",
-      "UpstreamHttpMethod": [
-        "GET"
-      ],
+      "UpstreamHttpMethod": ["GET"],
       "DownstreamPathTemplate": "/api/auth/perfil",
       "DownstreamScheme": "http",
-      "DownstreamHostAndPorts": [
-        {
-          "Host": "localhost",
-          "Port": 5080
-        }
-      ],
-      "AuthenticationOptions": {
-        "AuthenticationProviderKeys": [
-          "Bearer"
-        ],
-        "AllowedScopes": []
-      }
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5080 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKeys": [ "Bearer" ], "AllowedScopes": [] }
     },
     {
       "UpstreamPathTemplate": "/gateway/planes{everything}",
-      "UpstreamHttpMethod": [
-        "GET"
-      ],
+      "UpstreamHttpMethod": ["GET"],
       "DownstreamPathTemplate": "/api/planes{everything}",
       "DownstreamScheme": "http",
-      "DownstreamHostAndPorts": [
-        {
-          "Host": "localhost",
-          "Port": 5080
-        }
-      ]
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5080 } ]
     },
     {
       "UpstreamPathTemplate": "/gateway/planes{everything}",
-      "UpstreamHttpMethod": [
-        "POST",
-        "PUT",
-        "DELETE"
-      ],
+      "UpstreamHttpMethod": ["POST", "PUT", "DELETE"],
       "DownstreamPathTemplate": "/api/planes{everything}",
       "DownstreamScheme": "http",
-      "DownstreamHostAndPorts": [
-        {
-          "Host": "localhost",
-          "Port": 5080
-        }
-      ],
-      "AuthenticationOptions": {
-        "AuthenticationProviderKeys": [
-          "Bearer"
-        ],
-        "AllowedScopes": []
-      }
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5080 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKeys": [ "Bearer" ], "AllowedScopes": [] }
     },
     {
       "UpstreamPathTemplate": "/gateway/socios{everything}",
-      "UpstreamHttpMethod": [
-        "GET"
-      ],
+      "UpstreamHttpMethod": ["GET"],
       "DownstreamPathTemplate": "/api/socios{everything}",
       "DownstreamScheme": "http",
-      "DownstreamHostAndPorts": [
-        {
-          "Host": "localhost",
-          "Port": 5080
-        }
-      ]
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5080 } ]
     },
     {
       "UpstreamPathTemplate": "/gateway/socios{everything}",
-      "UpstreamHttpMethod": [
-        "POST",
-        "PUT",
-        "DELETE"
-      ],
+      "UpstreamHttpMethod": ["POST", "PUT", "DELETE"],
       "DownstreamPathTemplate": "/api/socios{everything}",
       "DownstreamScheme": "http",
-      "DownstreamHostAndPorts": [
-        {
-          "Host": "localhost",
-          "Port": 5080
-        }
-      ],
-      "AuthenticationOptions": {
-        "AuthenticationProviderKeys": [
-          "Bearer"
-        ],
-        "AllowedScopes": []
-      }
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5080 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKeys": [ "Bearer" ], "AllowedScopes": [] }
     },
     {
       "UpstreamPathTemplate": "/gateway/entrenadores{everything}",
-      "UpstreamHttpMethod": [
-        "GET"
-      ],
+      "UpstreamHttpMethod": ["GET"],
       "DownstreamPathTemplate": "/api/entrenadores{everything}",
       "DownstreamScheme": "http",
-      "DownstreamHostAndPorts": [
-        {
-          "Host": "localhost",
-          "Port": 5081
-        }
-      ],
-      "AuthenticationOptions": {
-        "AuthenticationProviderKeys": [
-          "Bearer"
-        ],
-        "AllowedScopes": []
-      }
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5081 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKeys": [ "Bearer" ], "AllowedScopes": [] }
     }
   ],
   "GlobalConfiguration": {

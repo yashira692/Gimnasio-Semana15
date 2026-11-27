@@ -19,12 +19,14 @@
   th, td { text-align:left; padding:5px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
   th { background:#f2f4f7; font-weight:600; color:#344054; }
   td.m { font: 600 12px Consolas, monospace; }
-  td.u { font: 12px Consolas, monospace; word-break: break-all; }
+  td.u { font: 12px Consolas, monospace; white-space: nowrap; }
+  td:nth-child(2) { min-width: 230px; }
+  td.re { width: 38%; }
   .st { display:inline-block; min-width:44px; text-align:center; font:700 13px Consolas, monospace; padding:3px 6px; border-radius:6px; }
   .pass { background:var(--okbg); color:var(--ok); }
   .fail { background:var(--badbg); color:var(--bad); }
   .pend { background:#f2f4f7; color:var(--mute); }
-  pre { margin:0; max-height:34px; overflow:hidden; white-space:pre-wrap; font: 11px Consolas, monospace; color:#475467; }
+  pre { margin:0; max-height:30px; overflow:hidden; white-space:pre-wrap; font: 11px Consolas, monospace; color:#475467; }
   .sum { font-weight:600; }
 </style>
 </head>
